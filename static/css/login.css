@@ -1,0 +1,332 @@
+/*
+   Orbital Sentinel — Tela de Login
+   Identidade visual FIAP (magenta #ed145b sobre fundo escuro)
+*/
+
+.login-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 99999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background:
+        radial-gradient(circle at top right, rgba(237, 20, 91, 0.12), transparent 45%),
+        radial-gradient(circle at bottom left, rgba(192, 132, 252, 0.06), transparent 40%),
+        var(--bg-darker, #0b050d);
+    overflow: hidden;
+    transition: opacity 0.5s ease, visibility 0.5s ease;
+}
+
+/* Estrelas / partículas sutis ao fundo */
+.login-overlay::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image:
+        radial-gradient(1px 1px at 20% 30%, rgba(255, 255, 255, 0.6), transparent),
+        radial-gradient(1px 1px at 70% 60%, rgba(255, 255, 255, 0.4), transparent),
+        radial-gradient(1px 1px at 40% 80%, rgba(237, 20, 91, 0.5), transparent),
+        radial-gradient(1px 1px at 85% 20%, rgba(255, 255, 255, 0.5), transparent),
+        radial-gradient(1px 1px at 10% 70%, rgba(255, 255, 255, 0.3), transparent);
+    background-size: 100% 100%;
+    opacity: 0.7;
+    pointer-events: none;
+}
+
+.login-overlay.hidden {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+.login-card {
+    position: relative;
+    width: 92%;
+    max-width: 420px;
+    padding: 2.75rem 2.5rem 2.25rem;
+    background: rgba(20, 10, 25, 0.85);
+    border: 1px solid rgba(237, 20, 91, 0.25);
+    border-radius: 22px;
+    backdrop-filter: blur(22px);
+    box-shadow:
+        0 0 40px rgba(237, 20, 91, 0.15),
+        inset 0 1px 0 rgba(255, 255, 255, 0.05);
+    animation: login-rise 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@keyframes login-rise {
+    from { opacity: 0; transform: translateY(24px) scale(0.98); }
+    to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* ---- Marca / Ícone Orbital Sentinel ---- */
+.login-brand {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.85rem;
+    margin-bottom: 2rem;
+}
+
+.login-logo {
+    position: relative;
+    width: 96px;
+    height: 96px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.login-logo .orbit-ring {
+    position: absolute;
+    border-radius: 50%;
+    border: 1.5px solid rgba(237, 20, 91, 0.35);
+    animation: login-spin 8s linear infinite;
+}
+
+.login-logo .orbit-ring.r1 { inset: 0; }
+.login-logo .orbit-ring.r2 {
+    inset: 12px;
+    border-color: rgba(237, 20, 91, 0.2);
+    border-top-color: var(--neon-cyan, #ed145b);
+    animation-duration: 5s;
+    animation-direction: reverse;
+}
+
+/* Satélite que orbita */
+.login-logo .orbit-ring.r1::after {
+    content: "";
+    position: absolute;
+    top: -4px;
+    left: 50%;
+    width: 8px;
+    height: 8px;
+    margin-left: -4px;
+    border-radius: 50%;
+    background: var(--neon-cyan, #ed145b);
+    box-shadow: 0 0 12px 2px rgba(237, 20, 91, 0.8);
+}
+
+@keyframes login-spin {
+    to { transform: rotate(360deg); }
+}
+
+.login-logo .globe-core {
+    font-size: 2.6rem;
+    color: var(--neon-cyan, #ed145b);
+    filter: drop-shadow(0 0 14px rgba(237, 20, 91, 0.7));
+    animation: login-pulse 3s ease-in-out infinite;
+}
+
+@keyframes login-pulse {
+    0%, 100% { filter: drop-shadow(0 0 10px rgba(237, 20, 91, 0.55)); }
+    50%      { filter: drop-shadow(0 0 20px rgba(237, 20, 91, 0.95)); }
+}
+
+.login-title {
+    font-size: 1.4rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: var(--text-primary, #f1f5f9);
+}
+
+.login-title b { color: var(--neon-cyan, #ed145b); }
+
+.login-subtitle {
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--text-secondary, #94a3b8);
+}
+
+/* ---- Formulário ---- */
+.login-form { display: flex; flex-direction: column; gap: 1.1rem; }
+
+.login-field { position: relative; }
+
+.login-field label {
+    display: block;
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: var(--text-secondary, #94a3b8);
+    margin-bottom: 0.45rem;
+    letter-spacing: 0.03em;
+}
+
+.login-input-wrap {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.login-input-wrap > i {
+    position: absolute;
+    left: 1rem;
+    color: var(--text-muted, #64748b);
+    font-size: 0.9rem;
+    pointer-events: none;
+}
+
+.login-form input {
+    width: 100%;
+    padding: 0.85rem 1rem 0.85rem 2.6rem;
+    background: rgba(11, 5, 13, 0.7);
+    border: 1px solid rgba(237, 20, 91, 0.18);
+    border-radius: 11px;
+    color: var(--text-primary, #f1f5f9);
+    font-size: 0.9rem;
+    outline: none;
+    transition: var(--transition-smooth, all 0.25s ease);
+}
+
+.login-form input::placeholder { color: var(--text-muted, #64748b); }
+
+.login-form input:focus {
+    border-color: var(--neon-cyan, #ed145b);
+    box-shadow: 0 0 0 3px rgba(237, 20, 91, 0.12);
+    background: rgba(11, 5, 13, 0.9);
+}
+
+/* Botão mostrar/ocultar senha */
+.toggle-password {
+    position: absolute;
+    right: 0.85rem;
+    background: none;
+    border: none;
+    color: var(--text-muted, #64748b);
+    cursor: pointer;
+    font-size: 0.9rem;
+    padding: 0.25rem;
+    transition: color 0.2s ease;
+}
+.toggle-password:hover { color: var(--neon-cyan, #ed145b); }
+
+.login-btn {
+    margin-top: 0.4rem;
+    padding: 0.9rem;
+    border: none;
+    border-radius: 11px;
+    background: linear-gradient(135deg, #ed145b, #b30e45);
+    color: #fff;
+    font-size: 0.92rem;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    transition: var(--transition-smooth, all 0.25s ease);
+    box-shadow: 0 6px 20px rgba(237, 20, 91, 0.3);
+}
+
+.login-btn:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 8px 26px rgba(237, 20, 91, 0.45);
+}
+
+.login-btn:active { transform: translateY(0); }
+
+.login-error {
+    display: none;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: 0.2rem;
+    padding: 0.65rem 0.85rem;
+    background: rgba(239, 68, 68, 0.08);
+    border: 1px solid rgba(239, 68, 68, 0.3);
+    border-radius: 10px;
+    color: #fca5a5;
+    font-size: 0.78rem;
+}
+
+.login-error.show { display: flex; animation: login-shake 0.4s ease; }
+
+@keyframes login-shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-6px); }
+    75% { transform: translateX(6px); }
+}
+
+.login-footer {
+    margin-top: 1.75rem;
+    text-align: center;
+    font-size: 0.68rem;
+    color: var(--text-muted, #64748b);
+    line-height: 1.5;
+}
+
+.login-footer .fiap-tag {
+    color: var(--neon-cyan, #ed145b);
+    font-weight: 700;
+    letter-spacing: 0.05em;
+}
+
+/* ---- Badge de usuário logado (sidebar) ---- */
+.user-session-bar {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.6rem 0.75rem;
+    margin-top: 0.75rem;
+    background: rgba(237, 20, 91, 0.06);
+    border: 1px solid rgba(237, 20, 91, 0.15);
+    border-radius: 10px;
+}
+
+.user-session-bar .user-avatar {
+    flex-shrink: 0;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #ed145b, #b30e45);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    font-weight: 700;
+    font-size: 0.82rem;
+}
+
+.user-session-bar .user-meta {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    line-height: 1.2;
+}
+
+.user-session-bar .user-name {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--text-primary, #f1f5f9);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.user-session-bar .user-role {
+    font-size: 0.66rem;
+    color: var(--text-secondary, #94a3b8);
+}
+
+.logout-btn {
+    flex-shrink: 0;
+    background: none;
+    border: none;
+    color: var(--text-muted, #64748b);
+    cursor: pointer;
+    font-size: 0.95rem;
+    padding: 0.3rem;
+    border-radius: 8px;
+    transition: var(--transition-smooth, all 0.2s ease);
+}
+
+.logout-btn:hover { color: var(--neon-cyan, #ed145b); background: rgba(237, 20, 91, 0.1); }
+
+/* Em sidebar recolhida, mostra só o avatar */
+.sidebar.collapsed .user-session-bar .user-meta,
+.sidebar.collapsed .user-session-bar .logout-btn { display: none; }
+.sidebar.collapsed .user-session-bar { justify-content: center; }

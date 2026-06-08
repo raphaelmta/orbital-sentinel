@@ -1,0 +1,60 @@
+# Configurações do Sistema Orbital Sentinel
+
+project:
+  name: "Orbital Sentinel"
+  description: "Monitoramento Ambiental Geoespacial por Satélite e Análise Multi-Agente"
+  version: "1.0.0"
+
+# Configurações das APIs externas (todas BASES PÚBLICAS REAIS)
+apis:
+  nasa_apod_url: "https://api.nasa.gov/planetary/apod"
+  nasa_apod_key: "DEMO_KEY"  # Chave pública padrão da NASA
+  nasa_eonet_url: "https://eonet.gsfc.nasa.gov/api/v3/events"
+  nasa_eonet_category: "wildfires"
+  # INPE DETER — feed oficial de alertas (WFS público, sem chave) via TerraBrasilis GeoServer.
+  # Camadas reais: deter-amz:deter_amz (Amazônia) e deter-cerrado-nb:deter_cerrado (Cerrado).
+  inpe_geoserver_url: "https://terrabrasilis.dpi.inpe.br/geoserver"
+  # NASA GIBS / Worldview Snapshots — recortes de satélite reais por coordenada/data (sem chave).
+  nasa_gibs_snapshot_url: "https://wvs.earthdata.nasa.gov/api/v1/snapshot"
+
+# Constelação de Satélites Cadastrados
+satellites:
+  - id: 1
+    name: "Sentinel-2A"
+    sensor_type: "Multispectral (Optical/NIR)"
+    resolution: "10m"
+    operator: "ESA"
+    cloud_cover_max: 20.0
+  - id: 2
+    name: "Landsat-9"
+    sensor_type: "OLI-2 (Optical) / TIRS-2 (Thermal)"
+    resolution: "30m"
+    operator: "NASA/USGS"
+    cloud_cover_max: 30.0
+  - id: 3
+    name: "Amazonia-1"
+    sensor_type: "WFI (Optical/Wide Field)"
+    resolution: "64m"
+    operator: "INPE"
+    cloud_cover_max: 15.0
+  - id: 4
+    name: "Sentinel-1B"
+    sensor_type: "SAR (Radar C-Band)"
+    resolution: "20m"
+    operator: "ESA"
+    cloud_cover_max: 100.0  # Radar penetra nuvens
+
+# Parâmetros de Filtro do Brasil
+geography:
+  bbox_brazil:
+    lat_min: -34.0
+    lat_max: 5.5
+    lon_min: -74.0
+    lon_max: -34.0
+  biomes:
+    - "Amazônia"
+    - "Cerrado"
+    - "Pantanal"
+    - "Mata Atlântica"
+    - "Caatinga"
+    - "Pampa"

@@ -1,0 +1,1193 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Orbital Sentinel — FIAP Global Solution</title>
+
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Leaflet.js CSS -->
+    <link rel="stylesheet" href="/css/leaflet.css" />
+
+    <!-- Custom Style -->
+    <link rel="stylesheet" href="/css/styles.css">
+
+    <!-- Login Screen Style -->
+    <link rel="stylesheet" href="/css/login.css">
+</head>
+
+<body>
+    <!-- TELA DE LOGIN -->
+    <div class="login-overlay" id="login-overlay">
+        <div class="login-card">
+            <div class="login-brand">
+                <div class="login-logo" aria-hidden="true">
+                    <div class="orbit-ring r1"></div>
+                    <div class="orbit-ring r2"></div>
+                    <i class="fa-solid fa-earth-americas globe-core"></i>
+                </div>
+                <div class="login-title">Orbital <b>Sentinel</b></div>
+                <div class="login-subtitle">Monitoramento Orbital Inteligente</div>
+            </div>
+
+            <form class="login-form" id="login-form" autocomplete="on">
+                <div class="login-field">
+                    <label for="login-email">E-mail</label>
+                    <div class="login-input-wrap">
+                        <i class="fa-solid fa-envelope"></i>
+                        <input type="email" id="login-email" name="email" placeholder="seu.email@exemplo.com" required
+                            autocomplete="username">
+                    </div>
+                </div>
+
+                <div class="login-field">
+                    <label for="login-password">Senha (RM)</label>
+                    <div class="login-input-wrap">
+                        <i class="fa-solid fa-lock"></i>
+                        <input type="password" id="login-password" name="password" placeholder="Seu RM" required
+                            autocomplete="current-password">
+                        <button type="button" class="toggle-password" id="toggle-password" title="Mostrar senha">
+                            <i class="fa-solid fa-eye"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="login-error" id="login-error">
+                    <i class="fa-solid fa-circle-exclamation"></i>
+                    <span>E-mail ou RM inválido. Verifique suas credenciais.</span>
+                </div>
+
+                <button type="submit" class="login-btn">
+                    <i class="fa-solid fa-satellite-dish"></i>
+                    <span>Acessar Plataforma</span>
+                </button>
+            </form>
+
+            <div class="login-footer">
+                <span class="fiap-tag">FIAP</span> Global Solution · Grupo RHEAL<br>
+                Acesso restrito aos integrantes do projeto
+            </div>
+        </div>
+    </div>
+
+    <div class="app-container">
+        <!-- SIDEBAR -->
+        <aside class="sidebar" id="app-sidebar">
+            <div class="sidebar-header">
+                <div class="logo-area">
+                    <i class="fa-solid fa-earth-americas neon-icon"></i>
+                    <span>Orbital Sentinel</span>
+                </div>
+                <button class="collapse-btn" id="sidebar-toggle-btn" title="Recolher Menu">
+                    <i class="fa-solid fa-angles-left"></i>
+                </button>
+            </div>
+
+            <nav class="sidebar-nav">
+                <button class="nav-item active" data-target="view-map">
+                    <i class="fa-solid fa-map-location-dot"></i>
+                    <span>Monitoramento</span>
+                </button>
+                <button class="nav-item" data-target="view-dw">
+                    <i class="fa-solid fa-database"></i>
+                    <span>Data Warehouse</span>
+                </button>
+                <button class="nav-item" data-target="view-chat">
+                    <i class="fa-solid fa-robot"></i>
+                    <span>Central de Agentes</span>
+                </button>
+                <button class="nav-item" data-target="view-nasa">
+                    <i class="fa-solid fa-user-astronaut"></i>
+                    <span>NASA Space Explorer</span>
+                </button>
+                <button class="nav-item" data-target="view-news">
+                    <i class="fa-solid fa-newspaper"></i>
+                    <span>Central de Notícias</span>
+                </button>
+            </nav>
+
+            <div class="sidebar-footer">
+                <!-- Monitoramento Inteligente Card -->
+                <!-- Monitoramento Inteligente Card -->
+                <div class="apod-card" id="apod-widget">
+                    <div class="apod-header">
+                        <span>SISTEMA SENTINELA</span>
+                        <i class="fa-solid fa-satellite neon-icon" style="color: var(--neon-cyan);"></i>
+                    </div>
+                    <div class="apod-img-container"
+                        style="position: relative; height: 130px; display: flex; align-items: center; justify-content: center; background: radial-gradient(circle, rgba(28, 14, 33, 0.9) 0%, rgba(11, 5, 13, 0.95) 100%); overflow: hidden; border: 1px solid var(--border-card); border-radius: 8px;">
+                        <!-- CSS Glowing Tech Orbit Animation -->
+                        <div class="tech-sentinel-loader">
+                            <div class="orbital-ring ring-1"></div>
+                            <div class="orbital-ring ring-2"></div>
+                            <div class="orbital-ring ring-3"></div>
+                            <div class="sentinel-core">
+                                <i class="fa-solid fa-satellite-dish core-icon"></i>
+                            </div>
+                            <div class="scan-line"></div>
+                        </div>
+                    </div>
+                    <div class="apod-title" id="apod-title"
+                        style="font-family: monospace; font-size: 0.72rem; color: var(--neon-cyan); letter-spacing: 0.05em; text-align: center; transition: opacity 0.3s ease;">
+                        VARRENDO ÓRBITAS...</div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- MAIN CONTENT AREA -->
+        <main class="main-content">
+            <!-- HEADER -->
+            <header class="main-header">
+                <div class="header-left">
+                    <h1 id="view-title">🌍 Monitor de Eventos Orbitais</h1>
+                    <p id="view-subtitle">Alertas ecológicos integrados da NASA e INPE DETER em tempo real</p>
+                </div>
+                <div class="header-right" style="display: flex; align-items: center; gap: 0.75rem;">
+                    <div class="satellite-badge" id="constellation-badge"
+                        style="cursor: pointer; transition: var(--transition-smooth); display: flex; align-items: center; gap: 0.5rem;"
+                        title="Clique para ver o Glossário da Constelação">
+                        <i class="fa-solid fa-satellite"></i>
+                        <span>Constelação: <b id="satellite-constellation-status">4 Ativos</b></span>
+                        <i class="fa-solid fa-circle-question" style="opacity: 0.8; font-size: 0.85rem;"></i>
+                    </div>
+                </div>
+            </header>
+
+            <!-- VIEW: MAP -->
+            <section class="content-view active" id="view-map">
+                <!-- KPIs row -->
+                <div class="kpis-row">
+                    <div class="kpi-card cyan-border">
+                        <div class="kpi-icon"><i class="fa-solid fa-fire-burner"></i></div>
+                        <div class="kpi-details">
+                            <span class="kpi-title">Focos de Incêndio (NASA)</span>
+                            <h3 class="kpi-value" id="kpi-fires">0</h3>
+                        </div>
+                    </div>
+                    <div class="kpi-card orange-border">
+                        <div class="kpi-icon"><i class="fa-solid fa-tree-slash"></i></div>
+                        <div class="kpi-details">
+                            <span class="kpi-title">Alertas Desmate (INPE)</span>
+                            <h3 class="kpi-value" id="kpi-deforestation">0</h3>
+                        </div>
+                    </div>
+                    <div class="kpi-card green-border">
+                        <div class="kpi-icon"><i class="fa-solid fa-cloud-sun"></i></div>
+                        <div class="kpi-details">
+                            <span class="kpi-title">Nuvens Médias</span>
+                            <h3 class="kpi-value" id="kpi-clouds">8.2%</h3>
+                        </div>
+                    </div>
+                    <div class="kpi-card purple-border">
+                        <div class="kpi-icon"><i class="fa-solid fa-shield-halved"></i></div>
+                        <div class="kpi-details">
+                            <span class="kpi-title">Área Preservada</span>
+                            <h3 class="kpi-value">8.5M km²</h3>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Split Map & Feed -->
+                <div class="map-layout">
+                    <div class="map-container">
+                        <div id="map">
+                            <!-- HUD Militar/Tecnológico -->
+                            <div class="map-hud" id="map-hud">
+                                <span class="hud-item"><i class="fa-solid fa-crosshairs"></i> LAT: <b
+                                        id="hud-lat">-15.7801</b></span>
+                                <span class="hud-item">LON: <b id="hud-lon">-47.9292</b></span>
+                                <span class="hud-item"><i class="fa-solid fa-magnifying-glass-plus"></i> ZOOM: <b
+                                        id="hud-zoom">4</b></span>
+                                <span class="hud-item hud-status"><i class="fa-solid fa-circle pulse-green"></i>
+                                    ONLINE</span>
+                            </div>
+
+                            <!-- Painel de Navegação Rápida -->
+                            <div class="map-nav-panel" id="map-nav-panel">
+                                <span class="nav-panel-title"><i class="fa-solid fa-compass"></i> IR PARA</span>
+                                <button class="map-nav-btn" data-lat="-5.5" data-lon="-52.5" data-zoom="7"
+                                    title="Focar na Amazônia"><i class="fa-solid fa-tree"></i> Amazônia</button>
+                                <button class="map-nav-btn" data-lat="-19.0" data-lon="-57.6" data-zoom="7"
+                                    title="Focar no Pantanal"><i class="fa-solid fa-droplet"></i> Pantanal</button>
+                                <button class="map-nav-btn" data-lat="-12.5" data-lon="-55.5" data-zoom="7"
+                                    title="Focar no Cerrado"><i class="fa-solid fa-seedling"></i> Cerrado</button>
+                                <button class="map-nav-btn" data-lat="-22.5" data-lon="-43.0" data-zoom="7"
+                                    title="Focar na Mata Atlântica"><i class="fa-solid fa-mountain"></i> Mata
+                                    Atlântica</button>
+                                <button class="map-nav-btn reset-btn" data-lat="-15.7801" data-lon="-47.9292"
+                                    data-zoom="4" title="Resetar Visualização"><i
+                                        class="fa-solid fa-earth-americas"></i> Reset (BR)</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="feed-container">
+                        <div class="feed-header">
+                            <h3><i class="fa-solid fa-list-check"></i> Alertas Recentes</h3>
+                        </div>
+                        <div class="feed-list" id="alerts-feed-list">
+                            <!-- Feeds dynamically loaded -->
+                        </div>
+                    </div>
+                </div>
+
+                <div class="security-cctv-section">
+                    <div class="section-title">
+                        <h3><i class="fa-solid fa-tower-observation"></i> Central de Monitoramento por Satélite (CCTV)
+                        </h3>
+                        <span class="live-pulse"><i class="fa-solid fa-circle"></i> TRANSMISSÃO AO VIVO</span>
+                    </div>
+                    <div class="security-cctv-grid">
+                        <div class="cctv-screen" data-lat="-5.5" data-lon="-52.5" data-zoom="7"
+                            title="Clique para focar na Amazônia">
+                            <div class="cctv-header">
+                                <span class="cctv-tag"><i class="fa-solid fa-satellite"></i> CAM-01 (AMAZÔNIA)</span>
+                                <span class="cctv-rec"><i class="fa-solid fa-circle"></i> REC</span>
+                            </div>
+                            <div class="cctv-body">
+                                <img src="/data/satellite_images/deforestation_satellite_1.jpg" alt="CAM-01">
+                                <div class="cctv-overlay"></div>
+                                <div class="cctv-scanline"></div>
+                            </div>
+                            <div class="cctv-footer">
+                                <span>SENSOR: Sentinel-2A</span>
+                                <span>LAT: -5.500 | LON: -52.500</span>
+                            </div>
+                        </div>
+
+                        <div class="cctv-screen" data-lat="-19.0" data-lon="-57.6" data-zoom="7"
+                            title="Clique para focar no Pantanal">
+                            <div class="cctv-header">
+                                <span class="cctv-tag"><i class="fa-solid fa-satellite"></i> CAM-02 (PANTANAL)</span>
+                                <span class="cctv-rec"><i class="fa-solid fa-circle"></i> REC</span>
+                            </div>
+                            <div class="cctv-body">
+                                <img src="/data/satellite_images/fire_satellite_1.jpg" alt="CAM-02">
+                                <div class="cctv-overlay"></div>
+                                <div class="cctv-scanline"></div>
+                            </div>
+                            <div class="cctv-footer">
+                                <span>SENSOR: Amazonia-1</span>
+                                <span>LAT: -19.000 | LON: -57.600</span>
+                            </div>
+                        </div>
+
+                        <div class="cctv-screen" data-lat="-12.5" data-lon="-55.5" data-zoom="7"
+                            title="Clique para focar no Cerrado">
+                            <div class="cctv-header">
+                                <span class="cctv-tag"><i class="fa-solid fa-satellite"></i> CAM-03 (CERRADO)</span>
+                                <span class="cctv-rec"><i class="fa-solid fa-circle"></i> REC</span>
+                            </div>
+                            <div class="cctv-body">
+                                <img src="/data/satellite_images/deforestation_satellite_1.jpg" alt="CAM-03">
+                                <div class="cctv-overlay"></div>
+                                <div class="cctv-scanline"></div>
+                            </div>
+                            <div class="cctv-footer">
+                                <span>SENSOR: Landsat-9</span>
+                                <span>LAT: -12.500 | LON: -55.500</span>
+                            </div>
+                        </div>
+
+                        <div class="cctv-screen" data-lat="-15.78" data-lon="-47.93" data-zoom="5"
+                            title="Clique para focar no Planalto Central">
+                            <div class="cctv-header">
+                                <span class="cctv-tag"><i class="fa-solid fa-satellite"></i> CAM-04 (CENTRO
+                                    OESTE)</span>
+                                <span class="cctv-rec"><i class="fa-solid fa-circle"></i> REC</span>
+                            </div>
+                            <div class="cctv-body">
+                                <img src="/data/satellite_images/fire_satellite_1.jpg" alt="CAM-04">
+                                <div class="cctv-overlay"></div>
+                                <div class="cctv-scanline"></div>
+                            </div>
+                            <div class="cctv-footer">
+                                <span>SENSOR: Sentinel-1B</span>
+                                <span>LAT: -15.780 | LON: -47.930</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- VIEW: DATA WAREHOUSE & ANALYTICS -->
+            <section class="content-view" id="view-dw">
+                <!-- Cabeçalho analítico -->
+                <div class="dw-intro">
+                    <div>
+                        <h2 class="dw-intro-title"><i class="fa-solid fa-database"></i> Data Warehouse Ambiental &mdash;
+                            Indústria Espacial Aplicada</h2>
+                        <p class="dw-intro-sub">Modelo dimensional <b>Snowflake</b> alimentado por um ETL que ingere
+                            <b>bases públicas reais</b>: feed oficial <b>INPE DETER</b> (TerraBrasilis WFS &mdash;
+                            Amazônia e Cerrado) e focos de queimada <b>NASA EONET</b>. Cada métrica abaixo é calculada
+                            sobre dados oficiais &mdash; data, área, município, UF e satélite reais.</p>
+                    </div>
+                    <div class="dw-source-badges">
+                        <span class="source-badge inpe"><i class="fa-solid fa-tower-broadcast"></i> INPE DETER</span>
+                        <span class="source-badge nasa"><i class="fa-solid fa-satellite"></i> NASA EONET</span>
+                        <span class="source-badge period"><i class="fa-regular fa-calendar"></i> <span
+                                id="kpi-periodo">—</span></span>
+                    </div>
+                </div>
+
+                <!-- KPIs principais -->
+                <div class="kpis-row">
+                    <div class="kpi-card red-border">
+                        <div class="kpi-icon"><i class="fa-solid fa-layer-group"></i></div>
+                        <div class="kpi-details">
+                            <span class="kpi-title">Alertas Oficiais no DW</span>
+                            <h3 class="kpi-value" id="kpi-dw-total">0</h3>
+                            <span class="kpi-sub">Registros-fato carregados (DETER + EONET)</span>
+                        </div>
+                    </div>
+                    <div class="kpi-card yellow-border">
+                        <div class="kpi-icon"><i class="fa-solid fa-tree"></i></div>
+                        <div class="kpi-details">
+                            <span class="kpi-title">Área Desmatada</span>
+                            <h3 class="kpi-value" id="kpi-dw-area">0 ha</h3>
+                            <span class="kpi-sub">Corte raso acumulado no período</span>
+                        </div>
+                    </div>
+                    <div class="kpi-card orange-border">
+                        <div class="kpi-icon"><i class="fa-solid fa-triangle-exclamation"></i></div>
+                        <div class="kpi-details">
+                            <span class="kpi-title">Área Degradada</span>
+                            <h3 class="kpi-value" id="kpi-dw-degraded">0 ha</h3>
+                            <span class="kpi-sub">Degradação + mineração detectadas</span>
+                        </div>
+                    </div>
+                    <div class="kpi-card emerald-border">
+                        <div class="kpi-icon"><i class="fa-solid fa-map-location-dot"></i></div>
+                        <div class="kpi-details">
+                            <span class="kpi-title">Municípios Monitorados</span>
+                            <h3 class="kpi-value" id="kpi-dw-munis">0</h3>
+                            <span class="kpi-sub">Em <span id="kpi-dw-estados">0</span> estados (UF)</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Faixa de contexto -->
+                <div class="dw-context-strip">
+                    <div class="ctx-chip"><i class="fa-solid fa-ruler-combined"></i> <b id="kpi-avg-area">0
+                            ha</b><span>área média / alerta</span></div>
+                    <div class="ctx-chip"><i class="fa-solid fa-fire"></i> <b id="kpi-fires">0</b><span>focos de
+                            queimada</span></div>
+                    <div class="ctx-chip"><i class="fa-solid fa-gem"></i> <b id="kpi-mining">0</b><span>alertas de
+                            mineração</span></div>
+                    <div class="ctx-chip"><i class="fa-solid fa-satellite-dish"></i> <b
+                            id="kpi-top-sat">—</b><span>satélite líder</span></div>
+                    <div class="ctx-chip"><i class="fa-solid fa-shield-halved"></i> <b
+                            id="kpi-dw-confidence">0%</b><span>confiabilidade do sensor</span></div>
+                </div>
+
+                <!-- Linha de gráficos 1 -->
+                <div class="charts-layout">
+                    <div class="chart-box">
+                        <div class="chart-head">
+                            <h3><i class="fa-solid fa-chart-line"></i> Ritmo Diário da Supressão Vegetal</h3>
+                            <p class="chart-sub">Área desmatada (ha/dia) cruzada ao volume de alertas/dia &mdash;
+                                dimensão <code>dim_tempo</code>. Mostra a velocidade do avanço sobre a floresta.</p>
+                        </div>
+                        <div class="canvas-wrapper"><canvas id="chart-trends"></canvas></div>
+                        <p class="chart-insight" id="insight-trends">Carregando série temporal…</p>
+                    </div>
+                    <div class="chart-box">
+                        <div class="chart-head">
+                            <h3><i class="fa-solid fa-chart-pie"></i> Tipologia dos Alertas (Classes DETER)</h3>
+                            <p class="chart-sub">Distribuição por categoria oficial &mdash; dimensão
+                                <code>dim_tipo_evento → dim_categoria</code>. Diferencia desmatamento, degradação,
+                                mineração e fogo.</p>
+                        </div>
+                        <div class="canvas-wrapper"><canvas id="chart-categories"></canvas></div>
+                        <p class="chart-insight" id="insight-categories">Carregando categorias…</p>
+                    </div>
+                    <div class="chart-box">
+                        <div class="chart-head">
+                            <h3><i class="fa-solid fa-satellite"></i> Origem Espacial do Dado</h3>
+                            <p class="chart-sub">Detecções por satélite/operador &mdash; dimensão
+                                <code>dim_satelite → dim_operador</code>. Evidencia a frota orbital que gerou cada
+                                alerta.</p>
+                        </div>
+                        <div class="canvas-wrapper"><canvas id="chart-satellites"></canvas></div>
+                        <p class="chart-insight" id="insight-satellites">Carregando satélites…</p>
+                    </div>
+                </div>
+
+                <!-- Linha de gráficos 2 -->
+                <div class="charts-layout-2">
+                    <div class="chart-box">
+                        <div class="chart-head">
+                            <h3><i class="fa-solid fa-ranking-star"></i> Hotspots &mdash; Top 10 Municípios por Área
+                            </h3>
+                            <p class="chart-sub">Ranking de área monitorada &mdash; dimensão
+                                <code>dim_localizacao → dim_estado</code>. Prioriza onde a fiscalização tem maior
+                                impacto.</p>
+                        </div>
+                        <div class="canvas-wrapper canvas-tall"><canvas id="chart-municipios"></canvas></div>
+                        <p class="chart-insight" id="insight-municipios">Carregando municípios…</p>
+                    </div>
+                    <div class="chart-box">
+                        <div class="chart-head">
+                            <h3><i class="fa-solid fa-seedling"></i> Pressão Ambiental por Bioma</h3>
+                            <p class="chart-sub">Área desmatada (ha) vs. focos de incêndio por bioma &mdash; atributo
+                                <code>dim_localizacao.bioma</code>. Compara a vulnerabilidade de cada ecossistema.</p>
+                        </div>
+                        <div class="canvas-wrapper canvas-tall"><canvas id="chart-biomes"></canvas></div>
+                        <p class="chart-insight" id="insight-biomes">Carregando biomas…</p>
+                    </div>
+                </div>
+
+                <!-- Diagrama Snowflake completo -->
+                <div class="snowflake-diagram-container">
+                    <h3><i class="fa-solid fa-snowflake"></i> Modelagem Dimensional Snowflake</h3>
+                    <p>Esquema normalizado com <b>1 tabela fato</b> e <b>5 dimensões</b>, das quais 3 se ramificam em
+                        <b>sub-dimensões</b> (o que caracteriza o Snowflake frente ao Star). A normalização garante
+                        integridade referencial, reduz redundância e habilita drill-down geográfico (país → estado →
+                        município), por operador e por categoria.</p>
+
+                    <div class="snowflake-legend">
+                        <span><span class="lg-swatch fact"></span> Tabela Fato (métricas)</span>
+                        <span><span class="lg-swatch dim"></span> Dimensão</span>
+                        <span><span class="lg-swatch subdim"></span> Sub-dimensão (normalização)</span>
+                        <span><i class="fa-solid fa-arrow-down-long" style="color:var(--text-muted)"></i> Chave
+                            estrangeira (FK)</span>
+                    </div>
+
+                    <div class="snowflake-grid">
+                        <!-- Fato central -->
+                        <div class="table-node fact snowflake-fact">
+                            <h4><i class="fa-solid fa-star"></i> fato_alertas_ambientais</h4>
+                            <ul>
+                                <li>id_fato (PK)</li>
+                                <li>area_estimada_ha <span class="measure">métrica</span></li>
+                                <li>confianca_deteccao <span class="measure">métrica</span></li>
+                                <li>latitude / longitude <span class="measure">métrica</span></li>
+                                <li>id_tempo · id_localizacao · id_satelite</li>
+                                <li>id_tipo_evento · id_imagem_fonte <span class="fk">5 FKs</span></li>
+                            </ul>
+                        </div>
+
+                        <!-- Ramos de dimensões -->
+                        <div class="snowflake-branches">
+                            <div class="snowflake-branch">
+                                <div class="table-node dim">
+                                    <h4>dim_tempo</h4>
+                                    <ul>
+                                        <li>data · dia · mes · ano</li>
+                                        <li>trimestre · dia_semana</li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <div class="snowflake-branch">
+                                <div class="table-node dim">
+                                    <h4>dim_localizacao</h4>
+                                    <ul>
+                                        <li>regiao_monitorada (município)</li>
+                                        <li>bioma · id_estado (FK)</li>
+                                    </ul>
+                                </div>
+                                <i class="fa-solid fa-arrow-down-long branch-arrow"></i>
+                                <div class="table-node subdim">
+                                    <h4>dim_estado</h4>
+                                    <ul>
+                                        <li>estado_nome · sigla</li>
+                                        <li>id_pais (FK)</li>
+                                    </ul>
+                                </div>
+                                <i class="fa-solid fa-arrow-down-long branch-arrow"></i>
+                                <div class="table-node subdim">
+                                    <h4>dim_pais</h4>
+                                    <ul>
+                                        <li>pais_nome · codigo_iso</li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <div class="snowflake-branch">
+                                <div class="table-node dim">
+                                    <h4>dim_satelite</h4>
+                                    <ul>
+                                        <li>satelite_nome · tipo_sensor</li>
+                                        <li>resolucao_metros · id_operador (FK)</li>
+                                    </ul>
+                                </div>
+                                <i class="fa-solid fa-arrow-down-long branch-arrow"></i>
+                                <div class="table-node subdim">
+                                    <h4>dim_operador</h4>
+                                    <ul>
+                                        <li>operador_nome</li>
+                                        <li>pais_operador</li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <div class="snowflake-branch">
+                                <div class="table-node dim">
+                                    <h4>dim_tipo_evento</h4>
+                                    <ul>
+                                        <li>evento_nome · nivel_alerta</li>
+                                        <li>id_categoria (FK)</li>
+                                    </ul>
+                                </div>
+                                <i class="fa-solid fa-arrow-down-long branch-arrow"></i>
+                                <div class="table-node subdim">
+                                    <h4>dim_categoria</h4>
+                                    <ul>
+                                        <li>categoria_nome</li>
+                                        <li>descricao</li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <div class="snowflake-branch">
+                                <div class="table-node dim">
+                                    <h4>dim_imagem_fonte</h4>
+                                    <ul>
+                                        <li>url_imagem · data_captura</li>
+                                        <li>cobertura_nuvens_pct</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- VIEW: CHAT HUB -->
+            <section class="content-view" id="view-chat">
+                <div class="chat-layout">
+                    <div class="chat-sidebar">
+                        <h3>🤖 Time de Agentes</h3>
+                        <p class="desc">Sistema de agentes baseados em Vertex AI que colaboram analisando o DW.</p>
+
+                        <div class="agent-list">
+                            <div class="agent-item active">
+                                <div class="avatar"><i class="fa-solid fa-user-tie"></i></div>
+                                <div class="info">
+                                    <h4>Coordenador Geral</h4>
+                                    <span>Orquestração e Interface</span>
+                                </div>
+                            </div>
+                            <div class="agent-item">
+                                <div class="avatar"><i class="fa-solid fa-tree"></i></div>
+                                <div class="info">
+                                    <h4>Analista Desmatamento</h4>
+                                    <span>RAG em desmate florestal</span>
+                                </div>
+                            </div>
+                            <div class="agent-item">
+                                <div class="avatar"><i class="fa-solid fa-fire"></i></div>
+                                <div class="info">
+                                    <h4>Analista de Queimadas</h4>
+                                    <span>Focos térmicos e clima</span>
+                                </div>
+                            </div>
+                            <div class="agent-item">
+                                <div class="avatar"><i class="fa-solid fa-satellite-dish"></i></div>
+                                <div class="info">
+                                    <h4>Operador de Satélites</h4>
+                                    <span>Controle orbital e sensores</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="chat-container">
+                        <!-- Thought Progress UI -->
+                        <div class="agent-thought-area" id="agent-thought-card" style="display: none;">
+                            <div class="thought-header">
+                                <i class="fa-solid fa-gears spinning-icon"></i>
+                                <span>Pensamento do Coordenador Geral...</span>
+                            </div>
+                            <ul class="thought-steps" id="thought-steps-list">
+                                <!-- Steps appended here -->
+                            </ul>
+                        </div>
+
+                        <div class="chat-history" id="chat-history">
+                            <!-- Messages appended here -->
+                        </div>
+
+                        <div class="chat-input-area">
+                            <input type="text" id="chat-input"
+                                placeholder="Digite sua pergunta (ex: Como está o desmatamento no Pará este mês?)...">
+                            <button id="chat-send-btn"><i class="fa-solid fa-paper-plane"></i></button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- VIEW: NASA SPACE EXPLORER -->
+            <section class="content-view" id="view-nasa">
+                <div class="nasa-layout-container">
+                    <!-- LEFT COLUMN: MAIN WORK AREA (SCAN / TRAVEL) -->
+                    <div class="nasa-main-area">
+                        <div class="nasa-explorer-header">
+                            <h3><i class="fa-solid fa-compass"></i> NASA Space Hub</h3>
+                            <p>Varra dados científicos do Espaço e da Terra ou navegue pelas maravilhas do cosmo em
+                                nossa viagem interativa.</p>
+                        </div>
+
+                        <!-- NASA Sub-Tabs -->
+                        <div class="nasa-sub-nav">
+                            <button class="nasa-sub-nav-item active" data-sub="nasa-scan-tab">
+                                <i class="fa-solid fa-satellite-dish"></i>
+                                <span>Varredura Científica</span>
+                            </button>
+                            <button class="nasa-sub-nav-item" data-sub="nasa-travel-tab">
+                                <i class="fa-solid fa-shuttle-space"></i>
+                                <span>Viagem Espacial</span>
+                            </button>
+                        </div>
+
+                        <!-- SUB-VIEW: SCAN -->
+                        <div class="nasa-sub-content active" id="nasa-scan-tab">
+                            <div class="nasa-explorer-controls">
+                                <div class="date-picker-wrapper">
+                                    <label for="nasa-date-picker">Selecione a Data de Varredura:</label>
+                                    <input type="date" id="nasa-date-picker">
+                                </div>
+                                <div class="scan-button-group">
+                                    <button class="yolo-btn" id="nasa-search-space-btn">
+                                        <i class="fa-solid fa-sun"></i>
+                                        <span>Varredura Espacial</span>
+                                    </button>
+                                    <button class="yolo-btn earth-scan-btn" id="nasa-search-earth-btn">
+                                        <i class="fa-solid fa-earth-americas"></i>
+                                        <span>Varredura Terrestre</span>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div class="nasa-placeholder-box" id="nasa-placeholder-box">
+                                <i class="fa-solid fa-rocket floating-rocket"></i>
+                                <p>Selecione uma data acima e inicie uma varredura para carregar os relatórios
+                                    científicos das APIs da NASA.</p>
+                            </div>
+
+                            <!-- Space Scan Results (3 columns) -->
+                            <div class="nasa-split-layout" id="nasa-space-layout" style="display: none;">
+                                <!-- LEFT COLUMN: SATELLITE IMAGE OF THE DAY -->
+                                <div class="nasa-column apod-column">
+                                    <div class="section-title-sub">
+                                        <h4><i class="fa-solid fa-earth-americas"></i> Registro de Monitoramento
+                                            Planetário Diário</h4>
+                                    </div>
+                                    <div class="nasa-details-layout" id="nasa-details-card">
+                                        <div class="nasa-img-box">
+                                            <img id="nasa-detail-img" src="" alt="NASA Space View">
+                                        </div>
+                                        <div class="nasa-info-box">
+                                            <h3 id="nasa-detail-title">Título da Imagem</h3>
+                                            <div class="nasa-meta">
+                                                <span id="nasa-detail-date"><i class="fa-solid fa-calendar"></i>
+                                                    2026-06-02</span>
+                                                <span id="nasa-detail-copyright"><i class="fa-solid fa-copyright"></i>
+                                                    NASA</span>
+                                            </div>
+                                            <p id="nasa-detail-explanation">Explicação científica sobre a imagem...</p>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- RIGHT COLUMN: ASTEROIDS -->
+                                <div class="nasa-column asteroids-column">
+                                    <div class="section-title-sub">
+                                        <h4><i class="fa-solid fa-meteor"></i> Detecção de Asteroides (NeoWs)</h4>
+                                    </div>
+                                    <div class="asteroids-container">
+                                        <div class="asteroids-stats">
+                                            <span id="asteroids-count-badge" class="feed-badge badge-high">0
+                                                Detectados</span>
+                                        </div>
+                                        <!-- Explicação da Classificação de Perigo -->
+                                        <div class="asteroid-explanation-banner"
+                                            style="background: rgba(239, 68, 68, 0.04); border: 1px dashed rgba(239, 68, 68, 0.2); border-radius: 8px; padding: 0.65rem; margin-bottom: 0.75rem; font-size: 0.72rem; line-height: 1.35; color: var(--text-secondary);">
+                                            <i class="fa-solid fa-circle-info"
+                                                style="color: var(--neon-red); margin-right: 0.25rem;"></i>
+                                            <strong>O que é "Perigo"?</strong> A NASA classifica um asteroide como
+                                            <em>Potencialmente Perigoso (PHA)</em> se ele tiver mais de 140 metros de
+                                            diâmetro e se aproximar a menos de 7,5 milhões de km (0.05 UA) da Terra.
+                                            <strong>Não indica colisão iminente</strong>, mas sim monitoramento próximo
+                                            de sua órbita gravitacional.
+                                        </div>
+                                        <div class="asteroids-list" id="asteroids-list-container">
+                                            <!-- Asteroids list -->
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- THIRD COLUMN: SPACE WEATHER -->
+                                <div class="nasa-column spaceweather-column">
+                                    <div class="section-title-sub">
+                                        <h4><i class="fa-solid fa-sun"></i> Clima Espacial (DONKI)</h4>
+                                    </div>
+                                    <div class="spaceweather-container">
+                                        <div class="weather-alert-card" id="weather-alert-card">
+                                            <div class="w-alert-header">
+                                                <span class="w-status-title">STATUS DA CONSTELAÇÃO</span>
+                                                <span class="w-status-val" id="weather-const-status">ONLINE</span>
+                                            </div>
+                                            <p class="w-alert-desc" id="weather-alert-details">Carregando dados
+                                                telemétricos solares...</p>
+                                        </div>
+
+                                        <div class="weather-metrics-grid">
+                                            <div class="weather-metric-box">
+                                                <span class="w-label">ÍNDICE KP SOLAR</span>
+                                                <h3 class="w-value text-fiap" id="weather-kp-val">1.0</h3>
+                                                <span class="w-desc" id="weather-kp-desc">Silencioso</span>
+                                            </div>
+                                            <div class="weather-metric-box">
+                                                <span class="w-label">VENTO SOLAR</span>
+                                                <h3 class="w-value" id="weather-wind-val">300 km/s</h3>
+                                                <span class="w-desc">Velocidade Fluxo</span>
+                                            </div>
+                                            <div class="weather-metric-box">
+                                                <span class="w-label">FLARE SOLAR</span>
+                                                <h3 class="w-value" id="weather-flare-val">B8.4</h3>
+                                                <span class="w-desc">Classe Emissão</span>
+                                            </div>
+                                            <div class="weather-metric-box">
+                                                <span class="w-label">RADIAÇÃO ORBITAL</span>
+                                                <h3 class="w-value text-emerald" id="weather-rad-val">NORMAL</h3>
+                                                <span class="w-desc">Van Allen Belt</span>
+                                            </div>
+                                        </div>
+
+                                        <div class="simulation-panel">
+                                            <h5><i class="fa-solid fa-screwdriver-wrench"></i> Centro de Simulação de
+                                                Crise</h5>
+                                            <div class="sim-buttons">
+                                                <button class="sim-btn btn-safe" id="sim-btn-normal"
+                                                    title="Simular normal">Normal</button>
+                                                <button class="sim-btn btn-warn" id="sim-btn-alert"
+                                                    title="Simular moderado">Alerta</button>
+                                                <button class="sim-btn btn-crit" id="sim-btn-critical"
+                                                    title="Simular extremo">Tempestade X</button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Earth Scan Results (Radar + Event Feed) -->
+                            <div class="nasa-earth-layout" id="nasa-earth-layout" style="display: none;">
+                                <div class="earth-radar-column">
+                                    <div class="section-title-sub">
+                                        <h4><i class="fa-solid fa-crosshairs"></i> Radar Global EONET</h4>
+                                    </div>
+                                    <div class="radar-scan-wrapper">
+                                        <div class="radar-circle" style="position: relative;">
+                                            <div class="radar-sweep"></div>
+                                            <div class="radar-grid-lines"></div>
+                                            <div class="radar-blips-container" id="radar-blips"></div>
+                                            <!-- Sonar Ripple Wave -->
+                                            <div class="sonar-ripple" id="sonar-ripple"></div>
+                                            <!-- High-tech Tooltip -->
+                                            <div id="radar-tooltip"
+                                                style="display: none; position: absolute; background: rgba(18, 9, 21, 0.95); border: 1px solid var(--neon-cyan); border-radius: 6px; padding: 0.5rem; color: #fff; font-size: 0.7rem; z-index: 10; pointer-events: none; max-width: 180px; font-family: monospace; box-shadow: 0 0 10px rgba(0,240,255,0.2);">
+                                            </div>
+                                        </div>
+                                        <div class="radar-controls-row"
+                                            style="margin-top: 0.5rem; display: flex; gap: 0.5rem; justify-content: center; width: 100%;">
+                                            <button class="yolo-btn" id="radar-ping-btn"
+                                                style="padding: 0.4rem 0.8rem; font-size: 0.75rem;"><i
+                                                    class="fa-solid fa-volume-high"></i> Emitir Pulso Sonar</button>
+                                        </div>
+                                        <div class="radar-legend">
+                                            <span class="legend-item"><i class="fa-solid fa-circle"
+                                                    style="color: var(--neon-red);"></i> Fogo</span>
+                                            <span class="legend-item"><i class="fa-solid fa-circle"
+                                                    style="color: var(--neon-cyan);"></i> Tempestade</span>
+                                            <span class="legend-item"><i class="fa-solid fa-circle"
+                                                    style="color: var(--neon-purple);"></i> Vulcão</span>
+                                            <span class="legend-item"><i class="fa-solid fa-circle"
+                                                    style="color: var(--neon-yellow);"></i> Gelo/Cheias</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="earth-events-list-column">
+                                    <div class="section-title-sub" style="margin-bottom: 0.5rem;">
+                                        <h4><i class="fa-solid fa-globe"></i> Ocorrências Naturais Ativas (NASA EONET)
+                                        </h4>
+                                    </div>
+                                    <div class="earth-filters-row" id="earth-filters-row"
+                                        style="margin-bottom: 0.75rem; display: flex; gap: 0.4rem; flex-wrap: wrap;">
+                                        <button class="map-nav-btn active-filter" data-filter="all"
+                                            style="padding: 0.3rem 0.6rem; font-size: 0.7rem; font-weight:600;"><i
+                                                class="fa-solid fa-border-all"></i> Todos</button>
+                                        <button class="map-nav-btn" data-filter="Wildfires"
+                                            style="padding: 0.3rem 0.6rem; font-size: 0.7rem; font-weight:600;"><i
+                                                class="fa-solid fa-fire text-fiap"></i> Fogo</button>
+                                        <button class="map-nav-btn" data-filter="Storms"
+                                            style="padding: 0.3rem 0.6rem; font-size: 0.7rem; font-weight:600;"><i
+                                                class="fa-solid fa-cloud-bolt" style="color: var(--neon-cyan);"></i>
+                                            Tempestade</button>
+                                        <button class="map-nav-btn" data-filter="Volcanoes"
+                                            style="padding: 0.3rem 0.6rem; font-size: 0.7rem; font-weight:600;"><i
+                                                class="fa-solid fa-volcano" style="color: var(--neon-purple);"></i>
+                                            Vulcão</button>
+                                        <button class="map-nav-btn" data-filter="Floods"
+                                            style="padding: 0.3rem 0.6rem; font-size: 0.7rem; font-weight:600;"><i
+                                                class="fa-solid fa-water" style="color: var(--neon-yellow);"></i>
+                                            Gelo/Cheia</button>
+                                    </div>
+                                    <div class="earth-events-feed" id="earth-events-feed-list">
+                                        <!-- Events loaded dynamically -->
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- SUB-VIEW: SPACE TRAVEL -->
+                        <div class="nasa-sub-content" id="nasa-travel-tab">
+                            <div class="cockpit-simulator">
+                                <div class="cockpit-viewer">
+                                    <img id="cockpit-space-img"
+                                        src="https://apod.nasa.gov/apod/image/2606/andromeda_1024.png"
+                                        alt="Space Destination">
+                                    <canvas id="warp-canvas"
+                                        style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; display: none; z-index: 4;"></canvas>
+
+                                    <!-- Cockpit Overlay HUD -->
+                                    <div class="cockpit-hud-overlay">
+                                        <div class="hud-target-bracket"></div>
+                                        <div class="hud-corner top-left"></div>
+                                        <div class="hud-corner top-right"></div>
+                                        <div class="hud-corner bottom-left"></div>
+                                        <div class="hud-corner bottom-right"></div>
+
+                                        <div class="hud-ship-status">
+                                            <span><i class="fa-solid fa-rocket"></i> VIGA: <b>SS-SENTINELA</b></span>
+                                            <span>PROPULSÃO: <b class="text-fiap" id="hud-warp-speed">WARP
+                                                    1.0</b></span>
+                                            <span>ESCUDO: <b class="text-emerald">100%</b></span>
+                                        </div>
+
+                                        <div class="hud-destination-info">
+                                            <span class="hud-dest-lbl">COORDENADAS ESPACIAIS:</span>
+                                            <h4 id="hud-dest-name">SATURNO</h4>
+                                            <div class="hud-dest-metrics">
+                                                <span>DISTÂNCIA: <b id="hud-dest-dist">1.4B KM</b></span>
+                                                <span>VELOCIDADE: <b id="hud-dest-speed">15.2 km/s</b></span>
+                                                <span>SENSOR: <b id="hud-dest-sensor">Cassini Orbiter</b></span>
+                                            </div>
+                                            <!-- Detalhes resumidos do destino orbital -->
+                                            <p id="hud-dest-details" class="hud-dest-details-text"></p>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="cockpit-controls">
+                                    <button class="sim-btn btn-safe" id="travel-prev-btn"><i
+                                            class="fa-solid fa-chevron-left"></i> Sistema Anterior</button>
+                                    <div class="quick-dest-selector-wrapper">
+                                        <select id="quick-dest-select" class="quick-dest-select"
+                                            style="background: rgba(18, 9, 21, 0.9); border: 1px solid var(--border-card); border-radius: 8px; color: var(--text-primary); padding: 0.55rem; font-size: 0.75rem; font-weight: 600; width: 240px; outline: none; cursor: pointer; text-overflow: ellipsis;">
+                                            <option value="0">Saturno (Anéis)</option>
+                                            <option value="1">Marte (Jezero)</option>
+                                            <option value="2">Pilares da Criação</option>
+                                            <option value="3">Nebulosa de Órion</option>
+                                            <option value="4">Júpiter (Mancha)</option>
+                                            <option value="5">Buraco Negro M87*</option>
+                                        </select>
+                                    </div>
+                                    <button class="yolo-btn" id="travel-warp-btn"><i class="fa-solid fa-bolt"></i>
+                                        ENGATAR DOBRA (WARP)</button>
+                                    <button class="sim-btn btn-safe" id="travel-next-btn">Próximo Sistema <i
+                                            class="fa-solid fa-chevron-right"></i></button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- RIGHT COLUMN: SPECIALIST AGENT CHAT CAPSULE -->
+                    <div class="nasa-agent-capsule">
+                        <div class="agent-capsule-header">
+                            <div class="agent-title-info">
+                                <i class="fa-solid fa-user-astronaut text-fiap float-astronaut"></i>
+                                <div>
+                                    <h4>Sentinela-AI NASA</h4>
+                                    <span>Especialista de Missão</span>
+                                </div>
+                            </div>
+                            <span class="agent-status-indicator"><i class="fa-solid fa-circle pulse-green"></i>
+                                ATIVO</span>
+                        </div>
+
+                        <div class="agent-capsule-body" id="nasa-agent-history">
+                            <div class="agent-msg system">
+                                <p>Olá! Sou o <b>Sentinela-AI</b>, assistente de missão especializado da NASA. Posso te
+                                    ajudar com clima espacial, asteroides, desastres globais e explicar o que estamos
+                                    observando na viagem espacial!</p>
+                            </div>
+                        </div>
+
+                        <!-- Suggestions list -->
+                        <div class="agent-capsule-suggestions" id="nasa-agent-suggestions">
+                            <button class="suggestion-tag"
+                                data-query="Explique o Registro de Monitoramento Planetário Inteligente de hoje.">Monitoramento
+                                de hoje?</button>
+                            <button class="suggestion-tag"
+                                data-query="Quais são os asteroides mais próximos hoje?">Asteroides hoje?</button>
+                            <button class="suggestion-tag" id="sug-explain-current"
+                                data-query="Me explique a imagem que estamos observando na viagem espacial agora.">Explique
+                                a imagem atual</button>
+                            <button class="suggestion-tag"
+                                data-query="Como a tempestade geomagnética afeta os satélites de monitoramento?">Efeitos
+                                de tempestades solares?</button>
+                        </div>
+
+                        <div class="agent-capsule-input-wrapper">
+                            <input type="text" id="nasa-agent-input" placeholder="Pergunte ao especialista da NASA...">
+                            <button id="nasa-agent-send-btn"><i class="fa-solid fa-rocket"></i></button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- NASA Image Search Library Section -->
+                <div class="nasa-library-section" id="nasa-library-section" style="display: none; margin-top: 2rem;">
+                    <div class="section-title-sub">
+                        <h4><i class="fa-solid fa-photo-film"></i> Biblioteca Pública de Mídia e Imagens da NASA</h4>
+                    </div>
+
+                    <div class="nasa-explorer-controls"
+                        style="margin-bottom: 1.5rem; justify-content: flex-start; gap: 1rem;">
+                        <div class="date-picker-wrapper" style="flex: 1; max-width: 500px;">
+                            <label for="nasa-library-input">Pesquisar Arquivos de Mídia (ex: "Apollo 11", "Mars",
+                                "Saturn"):</label>
+                            <input type="text" id="nasa-library-input"
+                                placeholder="Digite uma palavra-chave para buscar na NASA...">
+                        </div>
+                        <button class="yolo-btn" id="nasa-library-btn" style="margin-top: 1.5rem;">
+                            <i class="fa-solid fa-magnifying-glass"></i>
+                            <span>Buscar na Biblioteca</span>
+                        </button>
+                    </div>
+
+                    <div class="nasa-library-grid" id="nasa-library-grid">
+                        <!-- Imagens buscadas da biblioteca da NASA serão renderizadas aqui -->
+                    </div>
+                </div>
+
+            </section>
+
+            <!-- VIEW: CENTRAL DE NOTÍCIAS (FASE 5 ESTENDIDA) -->
+            <section class="content-view" id="view-news">
+                <div class="news-layout-container">
+                    <!-- LEFT COLUMN: NEWS ARTICLES GRID -->
+                    <div class="news-main-area">
+                        <div class="news-header-box" style="margin-bottom: 1.5rem;">
+                            <h3
+                                style="font-size: 1.25rem; font-weight: 800; color: var(--text-primary); margin-bottom: 0.25rem;">
+                                <i class="fa-solid fa-newspaper text-fiap"></i> Central de Notícias Climáticas</h3>
+                            <p style="font-size: 0.85rem; color: var(--text-secondary);">Selecione até duas notícias
+                                climáticas abaixo para cruzar análises detalhadas com o Agente Especialista.</p>
+                        </div>
+
+                        <div class="news-grid" id="news-grid-container">
+                            <!-- Cards de notícias carregados dinamicamente via JS -->
+                        </div>
+                    </div>
+
+                    <!-- RIGHT COLUMN: CLIMATE ANALYSIS AGENT -->
+                    <div class="news-agent-capsule">
+                        <div class="agent-capsule-header">
+                            <div class="agent-title-info">
+                                <i class="fa-solid fa-robot text-fiap float-astronaut"></i>
+                                <div>
+                                    <h4>Sentinela-AI Notícias</h4>
+                                    <span>Especialista Climático</span>
+                                </div>
+                            </div>
+                            <span class="agent-status-indicator"><i class="fa-solid fa-circle pulse-green"></i>
+                                PRONTO</span>
+                        </div>
+
+                        <div class="agent-capsule-body" id="news-agent-history">
+                            <div class="agent-msg system">
+                                <p>Olá! Sou o <b>Especialista Climático</b> da Orbital Sentinel. Selecione uma notícia à
+                                    esquerda para eu analisar os impactos regionais, ou selecione duas para cruzarmos os
+                                    dados em uma análise ecossistêmica combinada!</p>
+                            </div>
+                        </div>
+
+                        <!-- Action controls -->
+                        <div class="news-action-panel">
+                            <div class="selected-news-badge" id="selected-news-counter">Nenhuma notícia selecionada
+                            </div>
+                            <div class="news-buttons-group">
+                                <button class="yolo-btn" id="news-analyze-btn" disabled>
+                                    <i class="fa-solid fa-magnifying-glass-chart"></i>
+                                    <span>Analisar Notícia</span>
+                                </button>
+                                <button class="yolo-btn cross-btn" id="news-cross-btn" disabled>
+                                    <i class="fa-solid fa-shuffle"></i>
+                                    <span>Cruzar Análises</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- FLOATING DETAIL PANEL (YOLO VISION) -->
+        <aside class="detail-panel" id="detail-panel">
+            <div class="panel-header">
+                <h3><i class="fa-solid fa-satellite-dish"></i> Visão de Satélite</h3>
+                <button class="close-panel-btn" id="close-panel-btn"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+
+            <div class="panel-body">
+                <div class="alert-info-box">
+                    <h4 id="panel-alert-title">Alerta INPE</h4>
+                    <p id="panel-alert-desc">Coordenadas: Lat: -5.53, Lon: -52.41</p>
+                    <div class="alert-explanation-wrapper"
+                        style="margin-top: 1rem; padding-top: 1rem; border-top: 1px solid rgba(255,255,255,0.08);">
+                        <span
+                            style="font-size: 0.7rem; font-weight: 700; color: var(--neon-cyan); text-transform: uppercase; display: block; margin-bottom: 0.35rem;"><i
+                                class="fa-solid fa-circle-info"></i> Metodologia & Origem</span>
+                        <p id="panel-alert-methodology"
+                            style="font-size: 0.75rem; color: var(--text-secondary); line-height: 1.4;"></p>
+                    </div>
+                </div>
+
+                <div class="satellite-image-view">
+                    <div class="image-wrapper">
+                        <!-- Imagem Bruta -->
+                        <img id="satellite-raw-img" src="/output/placeholder.jpg" alt="Sat View">
+
+                        <!-- Scanning Line effect -->
+                        <div class="scan-line" id="scan-line-effect" style="display: none;"></div>
+                    </div>
+                </div>
+
+                <div class="vision-actions">
+                    <button class="yolo-btn" id="run-yolo-btn">
+                        <i class="fa-solid fa-expand-arrows-alt"></i>
+                        <span>Executar Detecção YOLO</span>
+                    </button>
+                </div>
+
+                <div class="vision-results" id="vision-results-card" style="display: none;">
+                    <h4><i class="fa-solid fa-circle-nodes"></i> Detecções do Modelo</h4>
+                    <ul class="detections-list" id="detections-list-view">
+                        <!-- Bounding box items -->
+                    </ul>
+                </div>
+            </div>
+        </aside>
+    </div>
+
+    <!-- GLOSSARY MODAL -->
+    <div id="glossary-modal" class="modal-overlay"
+        style="display: none; position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: rgba(11, 5, 13, 0.85); backdrop-filter: blur(10px); z-index: 9999; justify-content: center; align-items: center; transition: var(--transition-smooth);">
+        <div class="modal-content"
+            style="background: rgba(28, 14, 33, 0.95); border: 2px solid var(--border-card); box-shadow: 0 0 30px rgba(237, 20, 91, 0.2); border-radius: 20px; width: 90%; max-width: 550px; padding: 2rem; position: relative;">
+            <button id="close-glossary-btn"
+                style="position: absolute; top: 1.25rem; right: 1.25rem; background: none; border: none; color: var(--text-secondary); font-size: 1.25rem; cursor: pointer; transition: var(--transition-smooth);"><i
+                    class="fa-solid fa-xmark"></i></button>
+
+            <h3
+                style="color: var(--text-primary); border-bottom: 2px solid var(--border-card); padding-bottom: 0.75rem; margin-bottom: 1.25rem; display: flex; align-items: center; gap: 0.5rem;">
+                <i class="fa-solid fa-satellite text-fiap"></i> Glossário de Monitoramento Orbital</h3>
+
+            <div class="glossary-body"
+                style="display: flex; flex-direction: column; gap: 1.25rem; max-height: 60vh; overflow-y: auto; padding-right: 0.5rem;">
+                <div>
+                    <h5 style="color: var(--neon-cyan); font-weight: 700; font-size: 0.95rem; margin-bottom: 0.25rem;">
+                        🛰️ O que é uma Constelação de Satélites?</h5>
+                    <p style="color: var(--text-secondary); font-size: 0.85rem; line-height: 1.4;">É um conjunto de
+                        satélites artificiais que trabalham coordenadamente sob o mesmo plano de órbita. Juntos, eles
+                        cobrem áreas globais muito mais rápido do que um único satélite, permitindo monitoramento de
+                        sensoriamento contínuo em tempo quase real.</p>
+                </div>
+                <div>
+                    <h5 style="color: var(--neon-cyan); font-weight: 700; font-size: 0.95rem; margin-bottom: 0.25rem;">
+                        🛰️ Satélite Landsat-9 (NASA / USGS - EUA)</h5>
+                    <p style="color: var(--text-secondary); font-size: 0.85rem; line-height: 1.4;">Satélite orbital
+                        óptico multiespectral operado pela NASA e pelo Serviço Geológico Americano (USGS). Ele varre a
+                        superfície da Terra e tira fotos de alta definição para registrar a saúde vegetal, uso agrícola
+                        do solo, recursos hídricos e áreas desmatadas.</p>
+                </div>
+                <div>
+                    <h5 style="color: var(--neon-cyan); font-weight: 700; font-size: 0.95rem; margin-bottom: 0.25rem;">
+                        🇧🇷 Satélite Amazonia-1 (INPE - Brasil)</h5>
+                    <p style="color: var(--text-secondary); font-size: 0.85rem; line-height: 1.4;">O primeiro satélite
+                        de observação terrestre totalmente projetado, testado e operado pelo Brasil através do INPE.
+                        Equipado com a câmera WFI de campo largo, ele cobre uma faixa de 850 km a cada 5 dias, com foco
+                        especial em detectar clareiras de desmate na Amazônia.</p>
+                </div>
+                <div>
+                    <h5 style="color: var(--neon-cyan); font-weight: 700; font-size: 0.95rem; margin-bottom: 0.25rem;">
+                        🇪🇺 Satélite Sentinel-2A (ESA - Europa)</h5>
+                    <p style="color: var(--text-secondary); font-size: 0.85rem; line-height: 1.4;">Satélite óptico do
+                        programa europeu Copernicus. Oferece imagens de alta resolução (10 metros por pixel) em várias
+                        bandas de luz, sendo vital para identificar queimadas ativas e monitorar a degradação florestal.
+                    </p>
+                </div>
+                <div>
+                    <h5 style="color: var(--neon-cyan); font-weight: 700; font-size: 0.95rem; margin-bottom: 0.25rem;">
+                        📡 Satélite Sentinel-1B (ESA - Radar SAR)</h5>
+                    <p style="color: var(--text-secondary); font-size: 0.85rem; line-height: 1.4;">Satélite de Radar de
+                        Abertura Sintética (SAR) europeu. Diferente de satélites ópticos comuns que precisam de luz, ele
+                        emite suas próprias micro-ondas e recolhe o eco. Isso permite que ele "enxergue" através de
+                        tempestades, nuvens densas ou mesmo durante a noite absoluta.</p>
+                </div>
+                <div>
+                    <h5 style="color: var(--neon-cyan); font-weight: 700; font-size: 0.95rem; margin-bottom: 0.25rem;">
+                        🔥 NASA EONET</h5>
+                    <p style="color: var(--text-secondary); font-size: 0.85rem; line-height: 1.4;">Rede da NASA (Earth
+                        Observatory Natural Event Tracker) que cataloga e reporta desastres naturais e climáticos
+                        globais ativos (incêndios, tufões, erupções vulcânicas) diretamente do espaço.</p>
+                </div>
+                <div>
+                    <h5 style="color: var(--neon-cyan); font-weight: 700; font-size: 0.95rem; margin-bottom: 0.25rem;">
+                        🌳 INPE DETER</h5>
+                    <p style="color: var(--text-secondary); font-size: 0.85rem; line-height: 1.4;">Sistema rápido de
+                        detecção de desmatamento em tempo real operado pelo INPE no Brasil. Gera alertas diários para
+                        direcionar a fiscalização do IBAMA contra ilícitos ambientais.</p>
+                </div>
+                <div>
+                    <h5 style="color: var(--neon-cyan); font-weight: 700; font-size: 0.95rem; margin-bottom: 0.25rem;">
+                        ☀️ Kp Index & Clima Espacial</h5>
+                    <p style="color: var(--text-secondary); font-size: 0.85rem; line-height: 1.4;">Escala de 0 a 9 que
+                        quantifica o nível de distorção no campo magnético da Terra causada pelo vento solar. Índices
+                        acima de 5 indicam tempestades geomagnéticas solares que podem avariar circuitos de satélites ou
+                        degradar transmissões de dados em órbita.</p>
+                </div>
+            </div>
+
+            <div style="margin-top: 1.5rem; text-align: center;">
+                <button id="close-glossary-btn-bottom" class="yolo-btn" style="padding: 0.5rem 1.5rem;">Fechar
+                    Glossário</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Leaflet.js Script -->
+    <script src="/js/leaflet.js"></script>
+
+    <!-- Chart.js Script -->
+    <script src="/js/chart.js"></script>
+
+    <!-- Login / Autenticação -->
+    <script src="/js/auth.js"></script>
+
+    <!-- Modular Frontend JS -->
+    <script type="module" src="/js/app.js"></script>
+</body>
+
+</html>
